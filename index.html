@@ -4014,7 +4014,7 @@ function s1Render() {
   if (!s1Deck.length && s1RetryQ.length) {
     s1Deck = [...s1RetryQ];
     s1RetryQ = [];
-    toast('🔁 복습 카드!');
+    toast('🔁 복습 카드!', 'ok');
   }
 
   if (!s1Deck.length) { s1ShowDone(); return; }
@@ -4508,7 +4508,7 @@ function s2Retry(qid) {
   const card = document.getElementById('s2card_' + qid);
   const retryBtn = card.querySelector('.btn-retry');
   if (retryBtn) retryBtn.remove();
-  toast('🔄 다시 풀어보세요!');
+  toast('🔄 다시 풀어보세요!', 'ng');
 }
 
 /* ══════════════════════════════════════════
@@ -4540,7 +4540,7 @@ function s3Retry(qid) {
   const card = document.getElementById('s3card_' + qid);
   const retryBtn = card.querySelector('.btn-retry');
   if (retryBtn) retryBtn.remove();
-  toast('🔄 다시 풀어보세요!');
+  toast('🔄 다시 풀어보세요!', 'ng');
   updateHeader();
 }
 
@@ -4654,7 +4654,10 @@ function applyPreset() {
 
   closePresetModal();
   updateReadyStats();
-  toast(p.isEndlessPlus ? '💀 ENDLESS MODE+ 선택됨! 각오하세요!' : p.isEndless ? '🔥 ENDLESS MODE 선택됨!' : '✅ ' + p.loadingTitle + ' 프리셋 선택됨!');
+  const msg = p.isEndlessPlus ? '💀 ENDLESS MODE+ 선택됨! 각오하세요!' : 
+              p.isEndless ? '🔥 ENDLESS MODE 선택됨!' : 
+              '✅ ' + p.loadingTitle + ' 프리셋 선택됨!';
+  toast(msg, 'ok');
 }
 
 function updateReadyStats() {
@@ -4686,10 +4689,20 @@ function updateReadyStats() {
    TOAST
 ══════════════════════════════════════════ */
 let toastTid;
-function toast(msg) {
+function toast(msg, type = 'neutral') {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.className = 'toast up';
+  
+  // 톡스트 타입에 따른 색상 변경
+  if (type === 'ok') {
+    el.style.background = 'linear-gradient(135deg, #2DD4A0, #0C0E1A)';
+  } else if (type === 'ng') {
+    el.style.background = 'linear-gradient(135deg, #F26B6B, #0C0E1A)';
+  } else {
+    el.style.background = 'linear-gradient(135deg, #7C6EFA, #0C0E1A)';
+  }
+  
   clearTimeout(toastTid);
   toastTid = setTimeout(() => el.classList.remove('up'), 2300);
 }
